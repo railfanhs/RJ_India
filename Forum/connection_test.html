@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Connection Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        .warning { color: orange; }
+        .container { background: white; padding: 20px; border-radius: 8px; max-width: 800px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔍 Database Connection Diagnostic</h2>
+        
+        <?php
+        // Database credentials
+        $host = 'srv1648.hstgr.io';
+        $dbname = 'u975532886_newsportal';
+        $username = 'u975532886_newsportal';
+        $password = 'Newsportal@123';
+
+        echo "<div class='info'>";
+        echo "<strong>Connection Details:</strong><br>";
+        echo "Host: $host<br>";
+        echo "Database: $dbname<br>";
+        echo "Username: $username<br>";
+        echo "Password: " . str_repeat('*', strlen($password)) . "<br><br>";
+        echo "</div>";
+
+        try {
+            echo "<div class='info'>Attempting PDO connection...</div>";
+            
+            $pdo = new PDO(
+                "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+                $username,
+                $password,
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_TIMEOUT => 10
+                ]
+            );
+            
+            echo "<div class='success'>✅ Database connection successful!</div>";
+            
+            // Test query
+            $stmt = $pdo->query("SELECT VERSION() as version, NOW() as current_time, USER() as current_user");
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            
+            echo "<div class='success'>";
+            echo "✅ MySQL Version: " . $result['version'] . "<br>";
+            echo "✅ Server Time: " . $result['current_time'] . "<br>";
+            echo "✅ Connected as: " . $result['current_user'] . "<br><br>";
+            echo "</div>";
+            
+            // Check existing tables
+            echo "<strong>Existing Tables:</strong><br>";
+            $stmt = $pdo->query("SHOW TABLES");
+            $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
+            
+            if (empty($tables)) {
+                echo "<div class='warning'>No tables found in database</div>";
+            } else {
+                echo "<div class='info'>";
+                foreach ($tables as $table) {
+                    echo "📋 $table<br>";
+                }
+                echo "</div>";
+            }
+            
+            // Check for forum tables specifically
+            echo "<br><strong>Forum Tables Status:</strong><br>";
+            $forumTables = ['forum_users', 'forum_posts', 'forum_comments', 'forum_votes', 'forum_media'];
+            
+            foreach ($forumTables as $table) {
+                $stmt = $pdo->query("SHOW TABLES LIKE '$table'");
+                if ($stmt->rowCount() > 0) {
+                    echo "<div class='success'>✅ $table exists</div>";
+                } else {
+                    echo "<div class='error'>❌ $table missing</div>";
+                }
+            }
+            
+        } catch (PDOException $e) {
+            echo "<div class='error'>";
+            echo "<strong>❌ Connection Failed!</strong><br>";
+            echo "Error Code: " . $e->getCode() . "<br>";
+            echo "Error Message: " . $e->getMessage() . "<br><br>";
+            echo "</div>";
+            
+            echo "<div class='warning'>";
+            echo "<strong>Troubleshooting Steps:</strong><br>";
+            echo "1. <strong>IP Whitelist:</strong> Add your current IP to hosting panel<br>";
+            echo "2. <strong>Credentials:</strong> Verify username/password in hosting panel<br>";
+            echo "3. <strong>Database Access:</strong> Ensure database user has permissions<br>";
+            echo "4. <strong>Server Location:</strong> Try accessing from the web server directly<br>";
+            echo "5. <strong>Hosting Support:</strong> Contact support if issue persists<br>";
+            echo "</div>";
+        }
+        ?>
+        
+        <br>
+        <div class="info">
+            <strong>Next Steps:</strong><br>
+            • If connection works, create the forum tables using the SQL provided<br>
+            • If connection fails, check your hosting panel for IP restrictions<br>
+            • Upload this file to your web server and access via browser for accurate testing
+        </div>
+    </div>
+</body>
+</html>

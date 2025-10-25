@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Oeddit Forum Setup</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .step { background: #f5f5f5; padding: 20px; margin: 20px 0; border-radius: 5px; border-left: 5px solid #007cba; }
+        .btn { background: #007cba; color: white; padding: 10px 20px; text-decoration: none; border-radius: 3px; display: inline-block; margin: 10px 5px 0 0; }
+        .btn:hover { background: #005a87; }
+        .warning { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Oeddit Forum Setup</h1>
+    
+    <div class="warning">
+        <strong>⚠️ Important:</strong> This will replace your current forum system with Oeddit (a Reddit-like forum). 
+        Make sure you have backups of your current data before proceeding.
+    </div>
+    
+    <div class="step">
+        <h3>Step 1: Setup Database</h3>
+        <p>Create the Oeddit database tables and initial data.</p>
+        <a href="setup_database.php" class="btn">Setup Database</a>
+    </div>
+    
+    <div class="step">
+        <h3>Step 2: Migrate Your Data (Optional)</h3>
+        <p>Transfer your existing forum users and posts to Oeddit.</p>
+        <a href="migrate_data.php" class="btn">Migrate Data</a>
+    </div>
+    
+    <div class="step">
+        <h3>Step 3: Access Your New Forum</h3>
+        <p>Once setup is complete, you can access your new Oeddit forum.</p>
+        <a href="index.php" class="btn">Go to Forum</a>
+    </div>
+    
+    <div class="step">
+        <h3>Default Login</h3>
+        <p><strong>Admin Account:</strong></p>
+        <ul>
+            <li>Username: <code>adeel</code></li>
+            <li>Password: <code>123</code></li>
+        </ul>
+        <p><em>Change this password after first login!</em></p>
+    </div>
+    
+    <div class="step">
+        <h3>🆚 Oeddit vs Your Current Forum</h3>
+        <h4>Oeddit Features:</h4>
+        <ul>
+            <li>✅ Reddit-like interface with upvotes/downvotes</li>
+            <li>✅ Societies (subreddits) for organizing content</li>
+            <li>✅ Threaded comments with replies</li>
+            <li>✅ User profiles and karma system</li>
+            <li>✅ Private messaging</li>
+            <li>✅ Moderation tools</li>
+            <li>✅ Admin dashboard</li>
+            <li>✅ Mobile-friendly design</li>
+        </ul>
+        
+        <h4>What You'll Lose:</h4>
+        <ul>
+            <li>❌ Image upload functionality (not built into Oeddit)</li>
+            <li>❌ Your custom flair system</li>
+            <li>❌ OTP verification system</li>
+            <li>❌ Karma points system (replaced with Reddit-style karma)</li>
+        </ul>
+    </div>
+    
+    <div class="step">
+        <h3>📁 File Structure</h3>
+        <p>Your new Oeddit forum is located at:</p>
+        <code>/Users/harshitsharma/RailRadarV2/OedditForum/</code>
+        
+        <p>Your original forum remains at:</p>
+        <code>/Users/harshitsharma/RailRadarV2/Forum/</code>
+        
+        <p>You can run both side-by-side for testing, then replace when ready.</p>
+    </div>
+</body>
+</html>
